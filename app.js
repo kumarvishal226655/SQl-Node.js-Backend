@@ -13,9 +13,9 @@ const createRandomUser = () => {
   };
 };
 
-// Generate an array of 10 random users
-const users = faker.helpers.multiple(createRandomUser, {
-  count: 10,
-});
+// // Generate an array of 10 random users
+// const users = faker.helpers.multiple(createRandomUser, {
+//   count: 10,
+// });
 
-console.log(users);
+console.log(createRandomUser());
