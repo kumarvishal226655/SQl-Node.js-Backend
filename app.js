@@ -1,5 +1,25 @@
 // import { faker } from '@faker-js/faker';
 const {faker} = require('@faker-js/faker');
+const mysql = require('mysql2');
+const connection = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    database: 'whatsapp_clone',
+    password: 'MySecurePass123!'
+});
+
+try{
+connection.query('SHOW TABLES',(err,result)=>{
+    if(err) throw err;
+    console.log(result);
+});
+}
+catch(err){
+    console.log(err);
+    
+}
+ connection.end();
+
 
 const createRandomUser = () => {
   return {
@@ -18,4 +38,3 @@ const createRandomUser = () => {
 //   count: 10,
 // });
 
-console.log(createRandomUser());
